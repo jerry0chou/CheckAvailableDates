@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  appointment-checker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: appointment-checker
+    restart: unless-stopped
+    
+    # Environment variables for email configuration
+    environment:
+      - FROM_EMAIL=${FROM_EMAIL}
+      - FROM_PASSWORD=${FROM_PASSWORD}
+      - TO_EMAIL=${TO_EMAIL}
+      - SMTP_HOST=${SMTP_HOST:-smtp.gmail.com}
+      - SMTP_PORT=${SMTP_PORT:-587}
+      - TZ=${TZ:-America/Toronto}
+      - MONITOR_URL_1=${MONITOR_URL_1}
+      - MONITOR_URL_2=${MONITOR_URL_2}
+    
+    # Optional: Mount a volume for logs (if you add logging to files)
+    # volumes:
+    #   - ./logs:/app/logs
+    
+    # Network mode (optional, use if you need specific networking)
+    # network_mode: "host"
+    
+    # Resource limits (optional)
+    deploy:
+      resources:
+        limits:
+          memory: 128M
+          cpus: '0.5'
+        reservations:
+          memory: 64M
+          cpus: '0.1'
+    
+    # Health check
+    healthcheck:
+      test: ["CMD", "pgrep", "appointment-checker"]
+      interval: 30m
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+# Optional: Create a custom network
+# networks:
+#   appointment-network:
+#     driver: bridge
