@@ -10,7 +10,7 @@ import (
 
 // sendEmailNotification sends an email when appointments are found
 func (ac *AppointmentChecker) sendEmailNotification(results []AppointmentResult) error {
-	subject := "🎉 Appointments Available!"
+	subject := "Appointments Available!"
 
 	var bodyParts []string
 	totalAppointments := 0
